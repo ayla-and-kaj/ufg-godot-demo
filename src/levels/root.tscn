@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://wo4tln01gbse"]
+
+[ext_resource type="Script" uid="uid://b0m62fskjww7v" path="res://src/scripts/network.gd" id="1_8knpd"]
+[ext_resource type="Script" uid="uid://d4bux6tmjxboa" path="res://src/scripts/menu.gd" id="2_8knpd"]
+[ext_resource type="PackedScene" uid="uid://bos3bdqfup8le" path="res://src/levels/world.tscn" id="2_fna0s"]
+[ext_resource type="Script" uid="uid://ciux28up2ndxv" path="res://src/scripts/spawner.gd" id="3_70sce"]
+[ext_resource type="PackedScene" uid="uid://1nqpthj0dkd3" path="res://src/entities/player/player.tscn" id="4_h8gg8"]
+
+[node name="Root" type="Node3D" unique_id=1518305125 node_paths=PackedStringArray("interface")]
+script = ExtResource("1_8knpd")
+interface = NodePath("Interface")
+
+[node name="Light" type="DirectionalLight3D" parent="." unique_id=1510896757]
+transform = Transform3D(1, 0, 0, 0, -0.5768315, 0.8168632, 0, -0.8168632, -0.5768315, 0.0037236214, 0.5475675, 0)
+
+[node name="World" parent="." unique_id=1570560886 instance=ExtResource("2_fna0s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Spawner" type="MultiplayerSpawner" parent="." unique_id=2097495721 node_paths=PackedStringArray("players_node")]
+_spawnable_scenes = PackedStringArray("uid://1nqpthj0dkd3")
+spawn_path = NodePath("Players")
+script = ExtResource("3_70sce")
+players_node = NodePath("Players")
+player_scene = ExtResource("4_h8gg8")
+
+[node name="Players" type="Node3D" parent="Spawner" unique_id=2013356626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Interface" type="HBoxContainer" parent="." unique_id=1118676339 node_paths=PackedStringArray("network_node")]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 683.0
+offset_bottom = 74.0
+script = ExtResource("2_8knpd")
+network_node = NodePath("..")
+
+[node name="Server" type="Button" parent="Interface" unique_id=1654906404]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.51
+text = "Server"
+
+[node name="Client" type="Button" parent="Interface" unique_id=308204252]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.51
+text = "Client"
+
+[connection signal="on_start" from="." to="Spawner" method="_on_root_on_start"]
+[connection signal="pressed" from="Interface/Server" to="Interface" method="_on_server_pressed"]
+[connection signal="pressed" from="Interface/Client" to="Interface" method="_on_client_pressed"]

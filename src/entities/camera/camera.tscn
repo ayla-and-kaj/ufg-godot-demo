@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c5rqdt3uo8oyd"]
+
+[ext_resource type="Script" uid="uid://c0uvxkbcvfhhs" path="res://src/entities/camera/camera.gd" id="1_ixxe8"]
+
+[node name="Camera" type="Camera3D" unique_id=1849591252]
+fov = 50.0
+script = ExtResource("1_ixxe8")

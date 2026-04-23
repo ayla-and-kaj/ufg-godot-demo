@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bos3bdqfup8le"]
+
+[ext_resource type="PackedScene" uid="uid://4jtn2nyvqx1y" path="res://assets/world/cartoon_world_map.glb" id="2_pmfem"]
+
+[node name="World" type="Node3D" unique_id=1570560886]
+
+[node name="Mesh" parent="." unique_id=1937340865 instance=ExtResource("2_pmfem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5698117, -0.424757, -0.1439985)
