@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://crt8lrlntaiu4"]
+
+[ext_resource type="PackedScene" uid="uid://4jtn2nyvqx1y" path="res://assets/models/world/cartoon_world_map.glb" id="1_y5d8d"]
+
+[node name="Mesh" type="MeshInstance3D" unique_id=1856420439]
+
+[node name="World" parent="." unique_id=1937340865 instance=ExtResource("1_y5d8d")]

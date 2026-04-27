@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cvjt25uu034nw"]
+
+[ext_resource type="PackedScene" uid="uid://d2yau45nbesbb" path="res://assets/models/plane/plane.glb" id="1_f3n7u"]
+[ext_resource type="Script" uid="uid://dwcimb8yu8dpi" path="res://src/entities/player/mesh.gd" id="2_gq0i2"]
+
+[node name="Mesh" unique_id=1318204546 node_paths=PackedStringArray("player") instance=ExtResource("1_f3n7u")]
+script = ExtResource("2_gq0i2")
+player = NodePath("AnimationPlayer")
+
+[node name="polySurface172" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode" parent_id_path=PackedInt32Array(1152692843) index="122" unique_id=1470455413]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9981492, -0.060812574, 0, 0.060812574, 0.9981492, -3.8146973e-06, 3.8709157, -1.3728867)
+
+[node name="polySurface171" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172" index="0" unique_id=1833184871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0001411438, -0.57027406, 14.211296)
+
+[node name="pCube1" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172" index="1" unique_id=1337820577]
+transform = Transform3D(14.593887, 0, 0, 0, 14.593887, -1.110223e-16, 0, 1.110223e-16, 14.593886, 0.0001411438, -0.57027406, 13.285852)
+
+[node name="pCube4" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172" index="2" unique_id=875166076]
+transform = Transform3D(9.321438, 0, 0, 0, 9.321438, 0, 0, 0, 9.321438, 0.0001411438, -0.57027406, 13.065689)
+
+[node name="polySurface173" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172" index="3" unique_id=274769152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.646053, -1.3577113, 1.224939)
+
+[node name="polySurface174" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172" index="4" unique_id=616611850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.646061, -1.3959726, 1.146247)
+
+[node name="pCube6" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172/polySurface174" index="1" unique_id=843539110]
+transform = Transform3D(1, -1.6479873e-17, 2.2870418e-34, 1.6479873e-17, 1, -1.3877788e-17, 0, 1.3877788e-17, 1, 1.3727341, 0.05188602, -2.0182645)
+
+[node name="polySurface182" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172" index="5" unique_id=503521155]
+transform = Transform3D(1, 0, 0, 0, 0.99814916, 0.06081257, 0, -0.06081257, 0.99814916, -0.023382183, 3.6207457, 4.3303742)
+
+[node name="polySurface165" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172/polySurface182" index="1" unique_id=692236309]
+transform = Transform3D(-1, 1.4181337e-07, -1.5071635e-07, 1.5071635e-07, 0.9981492, -0.06081249, -1.4181337e-07, 0.06081249, 0.9981492, -12.3407955, 1.2995299, -3.4793642)
+
+[node name="polySurface161" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172/polySurface182" index="2" unique_id=580649021]
+transform = Transform3D(1, 0, 0, 0, 0.99814916, -0.06081257, 0, 0.06081257, 0.99814916, 12.3875675, 1.2995299, -3.4400108)
+
+[node name="pCube5" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/polySurface172/polySurface182/polySurface161" index="1" unique_id=2128488696]
+transform = Transform3D(1, 7.372575e-18, -1.3877788e-17, -7.372575e-18, 1, 1.0231503e-34, 1.3877788e-17, 0, 1, 1.8022766, 0.082412876, -1.876358)
+
+[node name="pCube12" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle1" parent_id_path=PackedInt32Array(943046414) index="0" unique_id=1420573185]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 36.189323)
+
+[node name="pCube122" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle2" parent_id_path=PackedInt32Array(1734647199) index="0" unique_id=125637685]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 36.189323)
+
+[node name="pCube124" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle4" parent_id_path=PackedInt32Array(899764749) index="0" unique_id=1571904883]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 41.90648)
+
+[node name="pCube125" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle5" parent_id_path=PackedInt32Array(192531651) index="0" unique_id=75859927]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 36.189323)
+
+[node name="pCube126" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle6" parent_id_path=PackedInt32Array(993946380) index="0" unique_id=657486634]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 36.189323)
+
+[node name="pCube128" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle8" parent_id_path=PackedInt32Array(128845869) index="0" unique_id=417333310]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 36.189323)
+
+[node name="pCube129" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle9" parent_id_path=PackedInt32Array(343587394) index="0" unique_id=961598880]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 36.189323)
+
+[node name="pCube1210" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle10" parent_id_path=PackedInt32Array(238351632) index="0" unique_id=265941310]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 36.189323)
+
+[node name="pCube1211" parent="Sketchfab_model/365f4c91b47842d8b66a5eecbcbdb59d_fbx/Object_2/RootNode/nurbsCircle11" parent_id_path=PackedInt32Array(166638707) index="0" unique_id=107731598]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 27.4692, 9.736741, 36.189323)

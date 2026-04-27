@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://tafe47isi127"]
+
+[ext_resource type="FontFile" uid="uid://ciwmnufaowhw7" path="res://assets/fonts/semi-bold.ttf" id="1_8t2xi"]
+
+[resource]
+font = ExtResource("1_8t2xi")
+font_size = 24

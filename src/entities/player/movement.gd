@@ -5,10 +5,13 @@ const TURN_SPEED = 2.0
 const DAMP_FACTOR = 0.5
 
 var current_velocity: float = 0.0
+var direction: Vector2
+
+func handle_input() -> void:
+	direction = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+
 
 func handle_movement(delta: float) -> void:
-	var direction = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-
 	var target_velocity = -direction.y * MAX_SPEED
 	current_velocity = damp(current_velocity, target_velocity, DAMP_FACTOR, delta)
 

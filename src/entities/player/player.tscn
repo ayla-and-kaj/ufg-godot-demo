@@ -4,8 +4,13 @@
 [ext_resource type="Script" uid="uid://70nsm3b53wgb" path="res://src/entities/player/player.gd" id="1_fkugw"]
 [ext_resource type="PackedScene" uid="uid://c5rqdt3uo8oyd" path="res://src/entities/camera/camera.tscn" id="2_bls4j"]
 [ext_resource type="PackedScene" uid="uid://cvjt25uu034nw" path="res://assets/plane/mesh.tscn" id="3_bls4j"]
+[ext_resource type="Script" uid="uid://ci6grlmfi4e3i" path="res://src/scripts/hurt.gd" id="4_0mfjg"]
+[ext_resource type="Script" uid="uid://qt4ink8rwdx6" path="res://src/entities/player/shooting.gd" id="4_ketdh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fj7yv"]
+size = Vector3(0.96, 0.57, 1.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0mfjg"]
 size = Vector3(0.96, 0.57, 1.15)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bls4j"]
@@ -16,28 +21,44 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Player" type="Node3D" unique_id=1789913738 node_paths=PackedStringArray("movement", "camera", "synchronizer")]
+[node name="Player" type="Node3D" unique_id=1789913738 node_paths=PackedStringArray("movement", "shooting", "camera", "synchronizer")]
 script = ExtResource("1_fkugw")
-movement = NodePath("Vehicle")
+movement = NodePath("Movement")
+shooting = NodePath("Movement/Shooting")
 camera = NodePath("Camera")
 synchronizer = NodePath("Synchronizer")
 
-[node name="Vehicle" type="CharacterBody3D" parent="." unique_id=1768908807]
+[node name="Movement" type="CharacterBody3D" parent="." unique_id=1768908807]
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_b0kkn")
 
-[node name="Mesh" parent="Vehicle" unique_id=1318204546 instance=ExtResource("3_bls4j")]
+[node name="Hurtbox" type="Area3D" parent="Movement" unique_id=1664123317]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_0mfjg")
+
+[node name="Collision" type="CollisionShape3D" parent="Movement/Hurtbox" unique_id=192354113]
+shape = SubResource("BoxShape3D_fj7yv")
+debug_color = Color(2.5509298e-06, 0.6383865, 0.37507164, 1)
+
+[node name="Collision" type="CollisionShape3D" parent="Movement" unique_id=1796240625]
+shape = SubResource("BoxShape3D_0mfjg")
+
+[node name="Mesh" parent="Movement" unique_id=1318204546 instance=ExtResource("3_bls4j")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Collision" type="CollisionShape3D" parent="Vehicle" unique_id=192354113]
-shape = SubResource("BoxShape3D_fj7yv")
-disabled = true
-debug_color = Color(2.5509298e-06, 0.6383865, 0.37507164, 1)
+[node name="Shooting" type="RayCast3D" parent="Movement" unique_id=1577232667]
+target_position = Vector3(0, 0, -5)
+collision_mask = 2
+collide_with_areas = true
+debug_shape_custom_color = Color(0.85490197, 0, 0, 1)
+script = ExtResource("4_ketdh")
 
 [node name="Camera" parent="." unique_id=1849591252 instance=ExtResource("2_bls4j")]
 current = true
-target = NodePath("../Vehicle")
+target = NodePath("../Movement")
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1961150908]
-root_path = NodePath("../Vehicle")
+root_path = NodePath("../Movement")
 replication_config = SubResource("SceneReplicationConfig_bls4j")

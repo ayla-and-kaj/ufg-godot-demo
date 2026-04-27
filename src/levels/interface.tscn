@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bvbrtuy6bh5mi"]
+
+[ext_resource type="Script" uid="uid://d4bux6tmjxboa" path="res://src/scripts/menu.gd" id="1_0lyw1"]
+[ext_resource type="LabelSettings" uid="uid://b1oohb0tsttgn" path="res://assets/styles/titles.tres" id="2_m7wu1"]
+[ext_resource type="LabelSettings" uid="uid://tafe47isi127" path="res://assets/styles/labels.tres" id="3_t0uay"]
+[ext_resource type="LabelSettings" uid="uid://brcv6rgfi7axj" path="res://assets/styles/text.tres" id="4_e5o4r"]
+[ext_resource type="FontFile" uid="uid://ciwmnufaowhw7" path="res://assets/fonts/semi-bold.ttf" id="5_73iu1"]
+
+[node name="Interface" type="VBoxContainer" unique_id=965204569]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -55.0
+offset_right = 250.0
+offset_bottom = 96.98999
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+script = ExtResource("1_0lyw1")
+
+[node name="Header" type="VBoxContainer" parent="." unique_id=2123034313]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Header" unique_id=240435524]
+layout_mode = 2
+text = "Untitled Flying Game"
+label_settings = ExtResource("2_m7wu1")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Header" unique_id=1319637062]
+layout_mode = 2
+text = "Enter a username and join or host a session!"
+label_settings = ExtResource("3_t0uay")
+horizontal_alignment = 1
+
+[node name="Content" type="HBoxContainer" parent="." unique_id=1018788360]
+layout_mode = 2
+alignment = 1
+script = ExtResource("1_0lyw1")
+
+[node name="Username" type="LineEdit" parent="Content" unique_id=1073148341]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter username..."
+max_length = 16
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+
+[node name="Join" type="Button" parent="Content" unique_id=234046217]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.51
+text = "Join Session"
+
+[node name="Footer" type="HBoxContainer" parent="." unique_id=1777258094]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Footer" unique_id=1705346776]
+layout_mode = 2
+text = "Click here to"
+label_settings = ExtResource("4_e5o4r")
+
+[node name="Create" type="LinkButton" parent="Footer" unique_id=1281693355]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_73iu1")
+theme_override_font_sizes/font_size = 18
+text = "create a session"
+
+[connection signal="text_changed" from="Content/Username" to="." method="_on_username_text_changed"]
+[connection signal="pressed" from="Content/Join" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="Footer/Create" to="." method="_on_create_pressed"]

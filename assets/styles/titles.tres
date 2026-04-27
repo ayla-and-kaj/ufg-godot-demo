@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://b1oohb0tsttgn"]
+
+[ext_resource type="FontFile" uid="uid://boglyjty5rin2" path="res://assets/fonts/bold.ttf" id="1_yk2y2"]
+
+[resource]
+font = ExtResource("1_yk2y2")
+font_size = 48
